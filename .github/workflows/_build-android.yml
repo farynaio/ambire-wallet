@@ -97,6 +97,7 @@ jobs:
           # Force production React/Metro bundle in CI (avoids dev/prod mismatch with NODE_ENV undefined)
           NODE_ENV: production
           ORG_GRADLE_PROJECT_reactNativeArchitectures: ${{ inputs.architectures }}
+        working-directory: android
         run: ${{ inputs.build_command }}
         shell: bash
 
