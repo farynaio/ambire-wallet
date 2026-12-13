@@ -214,7 +214,11 @@ async function createBaseConfig(env, argv) {
     // That's why we need to alias the React package to the one in the root node_modules.
     react: path.resolve(ROOT_DIR, 'node_modules/react'),
     // React Native 0.87+ no longer ships it (react-native-svg imports it); Expo's Metro maps it the same way
-    '@react-native/assets-registry/registry$': require.resolve('react-native-web/asset-registry')
+    '@react-native/assets-registry/registry$': require.resolve('react-native-web/asset-registry'),
+    '@sentry/browser': path.resolve('stubs/noop.js'),
+    '@sentry/react': path.resolve('stubs/noop.js'),
+    '@sentry/react-native': path.resolve('stubs/noop.js'),
+    '@ledgerhq/context-module': path.resolve('stubs/noop.js'),
   }
 
   config.resolve.fallback = {
